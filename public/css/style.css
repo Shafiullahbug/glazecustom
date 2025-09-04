@@ -1,0 +1,387 @@
+body {
+    font-family: 'Swiss 721', serif;
+    font-weight: 400;
+    font-size: 0.875rem;
+    color: #333333;
+    background-color: #F9F9F9;
+    margin: 0;
+    padding: 0;
+}
+
+/* Links */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+a:hover {
+    color: #EE4266;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Swiss 721', serif;
+    font-weight: 700;
+    margin: 0;
+}
+@import url('https://fonts.googleapis.com/css2?family=Swiss+721:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+        
+        .navbar-brand {
+            font-family: 'Swiss 721', serif;
+            font-weight: 700 !important;
+            font-size: 1.5rem !important;
+            font-style: italic !important;
+            color: #dc3545 !important;
+        }
+
+        .navbar {
+            font-family: 'Swiss 721', serif;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+            padding: 0.5rem 1.5rem !important;
+        }
+
+        .nav-link {
+            position: relative;
+            text-decoration: none;
+            color: black !important;
+            font-weight: 500 !important;
+            font-size: 1rem !important;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: #000000; /* Red color for underline */
+            bottom: 0;
+            left: 0;
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+
+        .nav-link:hover::before {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+       
+ .search-overlay {
+            height: 30%;
+            width: 100%;
+            position: fixed;
+            z-index: 1050;
+            left: 0;
+            top: 0;
+            background-color: #F8F9FA;
+            overflow-x: hidden;
+            transition: transform 0.5s ease-in-out;
+            transform: translateY(-100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .search-overlay.open {
+            transform: translateY(0);
+        }
+
+        /* Cart Side Overlay CSS */
+        .cart-overlay {
+            height: 100%;
+            width: 0; /* Initially hidden */
+            position: fixed;
+            z-index: 1050;
+            top: 0;
+            right: 0; /* Aligns to the right side */
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+            transition: width 0.5s ease-in-out;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .cart-overlay.open {
+            width: 100%; /* Full width on smaller screens */
+        }
+
+        @media (min-width: 768px) {
+            .cart-overlay.open {
+                width: 400px; /* Fixed width on larger screens */
+            }
+        }
+
+        .cart-overlay .close-overlay-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 20px;
+            color: #000;
+            background: none;
+            border: none;
+            cursor: pointer;
+            outline: none;
+            transition: color 0.3s;
+        }
+
+        .cart-overlay .close-overlay-btn:hover {
+            color: #dc3545;
+        }
+
+        .cart-overlay-content {
+            padding: 20px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Common Overlay CSS (shared by both) */
+        .close-overlay-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 20px;
+            color: #000;
+            background: none;
+            border: none;
+            cursor: pointer;
+            outline: none;
+            transition: color 0.3s;
+        }
+
+        .close-overlay-btn:hover {
+            color: #dc3545;
+        }
+
+        /* Search specific styles */
+        .search-overlay-content {
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            margin-top: -50px;
+        }
+
+        .search-input-group {
+            border: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 50px;
+            overflow: hidden;
+            transition: box-shadow 0.3s;
+        }
+
+        .search-overlay-input:focus-within {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-overlay-input {
+            padding: 10px 20px;
+            border: none !important;
+            background-color: #fff;
+            font-size: 1.1rem;
+            height: auto;
+            border-radius: 50px 0 0 50px;
+            box-shadow: none;
+            transition: all 0.3s;
+        }
+
+        .search-overlay-input::placeholder {
+            color: #999;
+            font-style: italic;
+        }
+
+        .search-overlay-input:focus {
+            outline: none;
+            background-color: #fff;
+        }
+
+        .search-overlay-btn {
+            background-color: #f0f0f0;
+            border: none;
+            padding: 10px 20px;
+            color: #333;
+            border-radius: 0 50px 50px 0;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .search-overlay-btn:hover {
+            background-color: #e0e0e0;
+            color: #dc3545;
+        }
+
+        /* Adjustments for smaller screens */
+        @media (max-width: 576px) {
+            .close-overlay-btn {
+                font-size: 30px;
+                top: 15px;
+                right: 20px;
+            }
+            .search-overlay-input {
+                font-size: 0.9rem;
+                padding: 8px 15px;
+            }
+            .search-overlay-btn {
+                font-size: 0.9rem;
+                padding: 8px 15px;
+            }
+            .search-overlay-content {
+                margin-top: 0;
+            }
+        }
+        body {
+            background-color: #f7f7f7;
+        }
+        
+        .category-card {
+            border-radius: 0;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease-in-out;
+            height: 400px; /* Fixed height for all cards */
+        }
+        
+        .category-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .category-img {
+            filter: brightness(60%);
+            transition: filter 0.3s ease-in-out, transform 0.3s ease-in-out;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .category-card:hover .category-img {
+            filter: brightness(80%);
+            transform: scale(1.05);
+        }
+        
+        .card-img-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+        }
+        
+        /* Custom scroll behavior for the carousel */
+        .scroll-snap-x {
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .scroll-snap-x > .col {
+            scroll-snap-align: start;
+            flex-shrink: 0;
+        }
+        
+        .scroll-snap-x::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scroll-snap-x .row {
+            flex-wrap: nowrap;
+        }
+
+        /* Added CSS for underlining the text */
+        .underline-text {
+            text-decoration: underline;
+        }
+
+        /* Added CSS for making the p text smaller */
+        .smaller-p-text {
+            font-size: 0.8rem;
+        }
+         .shop-now-underline {
+        border-bottom: 1px solid #000;
+        padding-bottom: 2px;
+    }
+      body {
+        background-color: #f7f7f7;
+    }
+
+    /* Custom column width for more items on large screens, similar to col-2.4 */
+    @media (min-width: 1200px) {
+        .col-xl-2-4 {
+            flex: 0 0 auto;
+            width: 25%; /* Changed to show 4 cards per row instead of 5 */
+        }
+    }
+
+    .product-card {
+        border-radius: 0;
+        transition: transform 0.2s ease-in-out;
+        /* Updated: Set the background color */
+        background-color: #F8F9FA;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .product-main-img {
+        max-height: 350px;
+        width: 100%;
+        object-fit: cover;
+        padding: 0;
+    }
+
+    .product-thumbnails img {
+        width: 35px;
+        height: 35px;
+        object-fit: cover;
+        border-radius: 4px;
+        border: 1px solid #dee2e6;
+        cursor: pointer;
+    }
+
+    .product-thumbnails span.img-thumbnail {
+        width: 35px;
+        height: 35px;
+        border-radius: 4px;
+        border: 1px solid #dee2e6;
+        background-color: #f8f9fa;
+        font-size: 0.85rem;
+        color: #6c757d;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .product-name {
+        font-size: 1rem;
+        min-height: 45px;
+    }
+
+    .product-price {
+        font-size: 1.2rem;
+        color: #333;
+    }
+
+    .product-rating .fas, .product-rating .far {
+        font-size: 0.9rem;
+    }
+
+    .product-reviews {
+        font-size: 0.8rem;
+    }
+
+    .product-scroll-arrow {
+        font-size: 1.5rem;
+    }
+
+    .scroll-snap-x {
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .scroll-snap-x > .col {
+        scroll-snap-align: start;
+        flex-shrink: 0;
+    }
+    
+    .scroll-snap-x::-webkit-scrollbar {
+        display: none;
+    }
